@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ehab Ashraf — Portfolio</title>
+<meta name="description" content="Ehab Ashraf — Front-End Developer building responsive websites, e-invitations and management systems.">
+<meta property="og:title" content="Ehab Ashraf — Portfolio">
+<meta property="og:description" content="Front-End Developer · HTML · CSS · JavaScript">
+<meta property="og:image" content="photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#05060f;--navy:#0a0d24;--purple:#8b5cf6;--violet:#c084fc;--pink:#e879f9;--txt:#f4f2ff;--mut:#a7a3c7;--line:rgba(167,139,250,.22);--mx:50%;--my:38%}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:var(--purple);color:#fff}
+
+/* contour backdrop */
+.contours{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+ background:
+ radial-gradient(560px 380px at var(--mx) var(--my),rgba(139,92,246,.34),transparent 65%),
+ radial-gradient(900px 600px at 85% -10%,rgba(76,29,149,.5),transparent 60%),
+ radial-gradient(700px 500px at -10% 55%,rgba(30,27,110,.55),transparent 60%),
+ linear-gradient(180deg,#070818,#05060f 40%,#08061a)}
+.contours svg{width:100%;height:100%}
+.contours path{fill:none;stroke:rgba(167,139,250,.16);stroke-width:1.2}
+main,header,footer{position:relative;z-index:1}
+
+/* floating capsule nav */
+header{position:fixed;top:calc(12px + env(safe-area-inset-top));left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+nav{pointer-events:auto;display:flex;align-items:center;gap:2px;background:rgba(13,13,34,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;max-width:100%}
+nav .logo{font-family:Archivo;font-weight:900;font-size:15px;letter-spacing:.5px;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;border-radius:999px;padding:9px 13px;margin-right:4px;white-space:nowrap}
+nav a{font-size:13.5px;font-weight:600;color:var(--mut);padding:9px 12px;border-radius:999px;white-space:nowrap;transition:.25s}
+nav a:active,nav a.on{color:#fff;background:rgba(139,92,246,.28)}
+@media(max-width:380px){nav a{padding:8px 9px;font-size:12.5px}nav .logo{padding:8px 10px}}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:104px 18px 44px;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--violet);font-weight:700;border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:rgba(139,92,246,.1);margin-bottom:8px}
+.giant-wrap{position:relative;width:100%;max-width:980px}
+.giant{font-family:Archivo;font-weight:900;font-size:clamp(96px,29vw,300px);line-height:.86;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:2px rgba(196,181,253,.55);user-select:none;position:relative;z-index:1}
+.giant.fill{position:absolute;inset:0;z-index:2;color:transparent;background:linear-gradient(100deg,#7c3aed,#c084fc 45%,#e879f9);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0;
+ -webkit-mask-image:radial-gradient(190px 190px at var(--mx) var(--my),#000 30%,transparent 72%);mask-image:radial-gradient(190px 190px at var(--mx) var(--my),#000 30%,transparent 72%)}
+.photo-card{position:relative;z-index:3;width:min(66vw,300px);margin:-16vw auto 0;border-radius:170px 170px 26px 26px;overflow:hidden;border:1px solid rgba(196,181,253,.5);box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 70px rgba(139,92,246,.45);transform:rotate(-2deg)}
+@media(min-width:700px){.photo-card{margin-top:-120px}}
+.photo-card img{width:100%;aspect-ratio:3/4.1;object-fit:cover;object-position:center 18%}
+.photo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,6,32,.55))}
+.hero h1{font-family:Archivo;font-weight:900;font-size:clamp(30px,8.6vw,54px);line-height:1.05;margin-top:26px}
+.hero h1 span{background:linear-gradient(90deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:16px;line-height:1.65;max-width:520px;margin-top:12px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.btn{font-weight:700;font-size:15px;padding:15px 26px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.btn.primary{background:linear-gradient(135deg,#7c3aed,#a855f7);border:none;box-shadow:0 14px 40px rgba(139,92,246,.5);color:#fff}
+.hint{margin-top:22px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#6f6a99}
+.scroll-line{width:1px;height:44px;background:linear-gradient(180deg,var(--violet),transparent);margin:14px auto 0;animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.3);transform-origin:bottom}}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:rgba(139,92,246,.06);transform:rotate(-1.2deg) scale(1.03)}
+.marquee .track{display:flex;gap:34px;width:max-content;animation:slide 22s linear infinite;font-family:Archivo;font-weight:800;font-size:19px;letter-spacing:1px;white-space:nowrap}
+.marquee b{color:var(--violet)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:96px 20px 30px;max-width:1080px;margin:0 auto}
+.tag{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--violet);font-weight:700;display:flex;align-items:center;gap:12px}
+.tag::after{content:"";height:1px;flex:1;background:var(--line)}
+h2.title{font-family:Archivo;font-weight:900;font-size:clamp(40px,11vw,76px);line-height:.98;margin:16px 0 8px}
+h2.title span{color:transparent;-webkit-text-stroke:1.6px var(--violet)}
+
+/* ABOUT giant reveal */
+.about-text{font-family:Archivo;font-weight:800;font-size:clamp(27px,7.4vw,52px);line-height:1.28;margin-top:26px}
+.about-text .w{opacity:.13;transition:opacity .35s}
+.about-text .w.lit{opacity:1}
+.about-text .hl{color:var(--violet)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:42px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:20px 10px;text-align:center;background:rgba(255,255,255,.03)}
+.stat b{font-family:Archivo;font-size:clamp(24px,7vw,40px);display:block;background:linear-gradient(90deg,#fff,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12px;color:var(--mut);letter-spacing:1px;text-transform:uppercase}
+
+/* SKILLS stacked 3D */
+.stack{margin-top:34px;perspective:1200px}
+.skill{position:sticky;top:96px;border-radius:28px;padding:30px 24px 34px;min-height:300px;margin-bottom:22px;border:1px solid rgba(255,255,255,.14);box-shadow:0 -18px 50px rgba(0,0,0,.5);transform-origin:center top;overflow:hidden}
+.skill:nth-child(1){background:linear-gradient(145deg,#2e1065,#4c1d95)}
+.skill:nth-child(2){background:linear-gradient(145deg,#1e1b4b,#3730a3)}
+.skill:nth-child(3){background:linear-gradient(145deg,#500f4d,#86198f)}
+.skill:nth-child(4){background:linear-gradient(145deg,#0b1030,#5b21b6)}
+.skill .num{font-family:Archivo;font-weight:900;font-size:64px;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.4);line-height:1}
+.skill h3{font-family:Archivo;font-weight:900;font-size:clamp(28px,8vw,42px);margin:14px 0 10px}
+.skill p{color:#ddd6fe;line-height:1.65;font-size:15.5px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.chips span{font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.08)}
+
+/* WORK tilted */
+.works{margin-top:36px;display:grid;gap:30px}
+@media(min-width:760px){.works{grid-template-columns:1fr 1fr}}
+.work{display:block;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#0b0c22;transition:transform .35s;box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.work:nth-child(odd){transform:rotate(-1.6deg)}
+.work:nth-child(even){transform:rotate(1.6deg)}
+.work:active{transform:rotate(0) scale(.985)}
+.work .thumb{height:190px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.work .thumb::before{content:"";position:absolute;inset:0;background:radial-gradient(300px 180px at 50% 0%,rgba(255,255,255,.22),transparent 65%)}
+.work .thumb b{font-family:Archivo;font-weight:900;font-size:clamp(30px,8.5vw,44px);text-align:center;line-height:1.05;padding:0 18px;text-shadow:0 10px 34px rgba(0,0,0,.45);position:relative}
+.t1{background:linear-gradient(140deg,#0a1f44,#123a7a 55%,#b8860b)}
+.t2{background:linear-gradient(140deg,#2a0a3a,#6d28d9 60%,#e879f9)}
+.t3{background:linear-gradient(140deg,#04231c,#065f46 60%,#d4af37)}
+.t4{background:linear-gradient(140deg,#111827,#312e81 60%,#8b5cf6)}
+.work .meta{padding:20px 22px 24px}
+.work h3{font-family:Archivo;font-size:22px;font-weight:800}
+.work p{color:var(--mut);font-size:14.5px;line-height:1.6;margin-top:7px}
+.work .open{display:inline-flex;margin-top:15px;font-weight:700;font-size:14px;color:var(--violet)}
+
+/* STUDIO drag reel */
+.reel-wrap{margin:34px -20px 0;overflow:hidden}
+.reel{display:flex;gap:16px;padding:8px 20px 22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}
+.reel::-webkit-scrollbar{display:none}
+.reel.dragging{cursor:grabbing;scroll-snap-type:none}
+.reel-card{flex:0 0 76%;max-width:340px;scroll-snap-align:center;border-radius:26px;padding:28px 24px;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid rgba(255,255,255,.14);position:relative;overflow:hidden;user-select:none}
+.reel-card::before{content:attr(data-n);position:absolute;top:14px;right:20px;font-family:Archivo;font-weight:900;font-size:74px;color:rgba(255,255,255,.13)}
+.reel-card h3{font-family:Archivo;font-weight:900;font-size:29px;line-height:1.12}
+.reel-card p{color:#e9e4ff;font-size:14.5px;line-height:1.6;margin-top:10px}
+.r1{background:linear-gradient(160deg,#3b0764,#7c3aed)}
+.r2{background:linear-gradient(160deg,#500724,#be185d)}
+.r3{background:linear-gradient(160deg,#082f49,#0369a1)}
+.r4{background:linear-gradient(160deg,#1a2e05,#4d7c0f)}
+.r5{background:linear-gradient(160deg,#3a2a04,#b45309)}
+.drag-hint{text-align:center;color:#6f6a99;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-top:2px}
+
+/* CONTACT */
+.contact{text-align:center;padding-bottom:70px}
+.contact .big{font-family:Archivo;font-weight:900;font-size:clamp(52px,15vw,120px);line-height:.95;margin-top:20px}
+.contact .big span{background:linear-gradient(90deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact p{color:var(--mut);margin:18px auto 0;max-width:460px;line-height:1.65}
+.contact .cta{margin-top:30px}
+.socials{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:34px}
+.socials a{border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;color:var(--mut);background:rgba(255,255,255,.03)}
+footer{text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:#6f6a99;font-size:13px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="contours" aria-hidden="true">
+<svg viewBox="0 0 800 1200" preserveAspectRatio="none">
+<path d="M-50 180 C180 90,320 300,520 210 S820 120,880 220"/>
+<path d="M-50 240 C180 150,320 360,520 270 S820 180,880 280"/>
+<path d="M-50 300 C180 210,320 420,520 330 S820 240,880 340"/>
+<path d="M-50 620 C200 520,340 740,560 640 S820 540,880 650"/>
+<path d="M-50 690 C200 590,340 810,560 710 S820 610,880 720"/>
+<path d="M-50 760 C200 660,340 880,560 780 S820 680,880 790"/>
+<path d="M-50 1020 C220 930,380 1130,600 1040 S820 950,880 1050"/>
+<path d="M-50 1090 C220 1000,380 1200,600 1110 S820 1020,880 1120"/>
+</svg>
+</div>
+
+<header><nav id="nav">
+<span class="logo">EA.</span>
+<a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#studio">Studio</a>
+</nav></header>
+
+<main>
+<!-- HERO -->
+<div class="hero" id="hero">
+<div class="kicker">✦ Front-End Developer ✦</div>
+<div class="giant-wrap">
+<div class="giant">EHAB</div>
+<div class="giant fill" aria-hidden="true">EHAB</div>
+</div>
+<div class="photo-card"><img src="photo.jpg" alt="Ehab Ashraf"></div>
+<h1>Hi, I'm <span>Ehab Ashraf</span></h1>
+<p>I build responsive websites, e-invitations and management systems that look sharp on every phone.</p>
+<div class="cta">
+<a class="btn primary" href="#work">See my work</a>
+<a class="btn" href="https://wa.me/201091505674" target="_blank" rel="noopener">WhatsApp me</a>
+</div>
+<div class="hint">Move your finger — reveal the glow</div>
+<div class="scroll-line"></div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track">
+<span>HTML <b>✦</b></span><span>CSS <b>✦</b></span><span>JAVASCRIPT <b>✦</b></span><span>E-INVITATIONS <b>✦</b></span><span>MANAGEMENT SYSTEMS <b>✦</b></span><span>RESPONSIVE DESIGN <b>✦</b></span>
+</div></div>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="tag">01 · About</div>
+<h2 class="title">ABOUT <span>ME</span></h2>
+<p class="about-text" id="aboutText">I'm a Computer Science student from Kafr El Sheikh, Egypt, building real products people actually use — a medical directory for my city, wedding invitations couples share with pride, and systems that keep important data safe. I care about how it looks on your phone, not just how it codes.</p>
+<div class="stats">
+<div class="stat"><b data-count="20">0</b><span>Live sites</span></div>
+<div class="stat"><b data-count="1300">0</b><span>Directory listings</span></div>
+<div class="stat"><b data-count="100">0</b><span>% Mobile-first</span></div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="tag">02 · Skills</div>
+<h2 class="title">WHAT I <span>DO</span></h2>
+<div class="stack" id="stack">
+<article class="skill"><div class="num">01</div><h3>Front-End Development</h3><p>Clean, fast, responsive interfaces with HTML, CSS and JavaScript — designed phone-first, verified on real screens.</p><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span><span>PWA</span></div></article>
+<article class="skill"><div class="num">02</div><h3>E-Invitations</h3><p>Wedding and engagement invitations with music, countdowns, calendars and share previews that open beautifully on WhatsApp.</p><div class="chips"><span>Weddings</span><span>Engagements</span><span>Music</span><span>Countdown</span></div></article>
+<article class="skill"><div class="num">03</div><h3>Management Systems</h3><p>Practical systems for committees and small teams — records, search, statistics and safe data export/import.</p><div class="chips"><span>Dashboards</span><span>Search</span><span>Statistics</span><span>Backup</span></div></article>
+<article class="skill"><div class="num">04</div><h3>Profiles &amp; Business Sites</h3><p>Personal profiles and business pages with tap-to-call, WhatsApp ordering and a premium look that builds trust.</p><div class="chips"><span>Profiles</span><span>Business</span><span>WhatsApp</span><span>SEO basics</span></div></article>
+</div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+<div class="tag">03 · Work</div>
+<h2 class="title">SELECTED <span>WORK</span></h2>
+<div class="works">
+<a class="work reveal" href="https://doktorna-kfs.vercel.app" target="_blank" rel="noopener">
+<div class="thumb t1"><b>دكتورنا<br>كفر الشيخ</b></div>
+<div class="meta"><h3>Doktorna KFS</h3><p>Medical directory for Kafr El Sheikh — doctors, pharmacies, labs and hospitals with search, filters and nearest sorting.</p><span class="open">Open live site ↗</span></div></a>
+<a class="work reveal" href="https://sayed-sara-wedding.vercel.app" target="_blank" rel="noopener">
+<div class="thumb t2"><b>Sayed ♥ Sara</b></div>
+<div class="meta"><h3>Golden Wedding Invitation</h3><p>Ornate Arabic e-invitation with music, a heart-marked calendar and a fullscreen share-ready design.</p><span class="open">Open live site ↗</span></div></a>
+<a class="work reveal" href="https://zakat-system-elkomtaweel.vercel.app" target="_blank" rel="noopener">
+<div class="thumb t3"><b>Zakat<br>System</b></div>
+<div class="meta"><h3>Zakat Management System</h3><p>Case management for a charity committee — hundreds of cases with search, statistics and data backup.</p><span class="open">Open live site ↗</span></div></a>
+<a class="work reveal" href="https://ehab-services.vercel.app" target="_blank" rel="noopener">
+<div class="thumb t4"><b>Ehab<br>Services</b></div>
+<div class="meta"><h3>Services Showcase</h3><p>My services page — e-invitations, management systems, profiles and business sites with WhatsApp ordering.</p><span class="open">Open live site ↗</span></div></a>
+</div>
+</section>
+
+<!-- STUDIO -->
+<section id="studio">
+<div class="tag">04 · Studio</div>
+<h2 class="title">THE <span>STUDIO</span></h2>
+<div class="reel-wrap"><div class="reel" id="reel">
+<article class="reel-card r1" data-n="01"><h3>Design first</h3><p>Every project starts as a look — colours, type and motion — before a single line of code.</p></article>
+<article class="reel-card r2" data-n="02"><h3>Phone-first always</h3><p>Built and screenshot-checked at phone width, because that's where your visitors really are.</p></article>
+<article class="reel-card r3" data-n="03"><h3>Real data, no fakes</h3><p>Real names, real numbers, real places. Nothing invented, nothing padded.</p></article>
+<article class="reel-card r4" data-n="04"><h3>Fast delivery</h3><p>From idea to a live link you can share — measured in days, not months.</p></article>
+<article class="reel-card r5" data-n="05"><h3>Support after launch</h3><p>Edits, fixes and improvements after your site goes live. You're not left alone.</p></article>
+</div></div>
+<div class="drag-hint">← Drag →</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="tag" style="justify-content:center">05 · Contact</div>
+<div class="big">LET'S<br><span>TALK</span></div>
+<p>Have a wedding, a business or an idea? Send me a message and let's build it.</p>
+<div class="cta">
+<a class="btn primary" href="https://wa.me/201091505674" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn" href="tel:+201091505674">Call 01091505674</a>
+<a class="btn" href="mailto:ayhabashrf30@gmail.com">Email me</a>
+</div>
+<div class="socials">
+<a href="https://github.com/ayhabashrf30-max" target="_blank" rel="noopener">GitHub</a>
+<a href="https://www.linkedin.com/in/ehabashraf1" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://instagram.com/ehab_ashraf.3" target="_blank" rel="noopener">Instagram</a>
+<a href="https://tiktok.com/@e7abashraf" target="_blank" rel="noopener">TikTok</a>
+</div>
+</section>
+</main>
+<footer>Powered by Ehab Ashraf © 2026</footer>
+
+<script>
+// pointer glow reveal (mouse + touch)
+const root=document.documentElement;
+function glow(x,y){root.style.setProperty('--mx',(x/innerWidth*100)+'%');root.style.setProperty('--my',(y/innerHeight*100)+'%')}
+addEventListener('pointermove',e=>glow(e.clientX,e.clientY),{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];glow(t.clientX,t.clientY)},{passive:true});
+// gentle idle drift until first touch
+let touched=false;addEventListener('pointerdown',()=>touched=true,{once:true});
+(function drift(t){if(!touched){glow(innerWidth*(.5+.32*Math.sin(t/1600)),innerHeight*(.36+.14*Math.cos(t/1300)));requestAnimationFrame(drift)}})(0);
+
+// marquee duplicate
+const track=document.getElementById('track');track.innerHTML+=track.innerHTML;
+
+// about word-by-word scroll reveal
+const about=document.getElementById('aboutText');
+about.innerHTML=about.textContent.trim().split(/\s+/).map(w=>'<span class="w">'+w+'</span>').join(' ');
+const words=[...about.querySelectorAll('.w')];
+function litWords(){const r=about.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.82-r.top)/(r.height+innerHeight*.35)));const n=Math.floor(p*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n))}
+addEventListener('scroll',litWords,{passive:true});litWords();
+
+// counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+const end=+e.target.dataset.count,t0=performance.now();
+(function tick(t){const p=Math.min(1,(t-t0)/1300);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(p===1&&end>=100?'+':'');if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// reveal on scroll
+const rio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>rio.observe(el));
+
+// skills 3D stack tilt as next card covers
+const cards=[...document.querySelectorAll('.skill')];
+function stackFx(){cards.forEach((c,i)=>{const next=cards[i+1];if(!next)return;const r=next.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-r.top)/innerHeight));c.style.transform=`scale(${1-p*.06}) rotateX(${p*7}deg)`;c.style.filter=`brightness(${1-p*.35})`})}
+addEventListener('scroll',stackFx,{passive:true});stackFx();
+
+// studio drag reel (mouse drag; touch uses native scroll)
+const reel=document.getElementById('reel');let down=false,sx=0,sl=0;
+reel.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=reel.scrollLeft;reel.classList.add('dragging')});
+addEventListener('pointermove',e=>{if(down)reel.scrollLeft=sl-(e.clientX-sx)});
+addEventListener('pointerup',()=>{down=false;reel.classList.remove('dragging')});
+
+// nav active state
+const links=[...document.querySelectorAll('#nav a')];
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+['about','skills','work','studio'].forEach(id=>nio.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
