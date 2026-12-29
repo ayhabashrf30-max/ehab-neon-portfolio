@@ -141,9 +141,33 @@ footer{text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-botto
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* extras */
+#loader{position:fixed;inset:0;z-index:200;background:#05060f;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.cubes{display:grid;grid-template-columns:repeat(4,26px);gap:7px;transform:rotateX(55deg) rotateZ(-35deg)}
+.cubes i{width:26px;height:26px;background:linear-gradient(145deg,#fff,#8b5cf6);animation:cube 1s ease-in-out infinite alternate;box-shadow:8px 8px 0 rgba(139,92,246,.35)}
+.cubes i:nth-child(3n){background:#111827}.cubes i:nth-child(4n){animation-delay:.25s}
+@keyframes cube{to{transform:translateZ(28px) translateY(-16px)}}
+.photo-card .metal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:grayscale(1) contrast(1.5) brightness(1.25) hue-rotate(210deg);clip-path:circle(0 at 50% 40%);transition:clip-path .15s;z-index:2}
+.photo-card:hover .metal,.photo-card.touch .metal{clip-path:circle(38% at var(--px,50%) var(--py,40%))}
+.map{margin-top:30px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#070a1c;position:relative;min-height:360px}
+.map svg{width:100%;height:360px;display:block}.map path{stroke:rgba(167,139,250,.28);fill:none}
+.pin{position:absolute;transform:translate(-50%,-100%);background:linear-gradient(135deg,#7c3aed,#e879f9);color:#fff;font-weight:800;font-size:12px;padding:8px 11px;border-radius:999px;box-shadow:0 10px 30px rgba(139,92,246,.55);white-space:nowrap}
+.pin:after{content:"";position:absolute;left:50%;top:100%;border:7px solid transparent;border-top-color:#a855f7;transform:translateX(-50%)}
+.ba{margin-top:30px;position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);height:340px;touch-action:none}
+.ba .side{position:absolute;inset:0;padding:30px;display:grid;place-items:center;text-align:center;font-family:Archivo;font-weight:900;font-size:clamp(30px,9vw,54px)}
+.ba .before{background:#e5e7eb;color:#6b7280}.ba .after{background:linear-gradient(145deg,#1e1b4b,#7c3aed);color:#fff;clip-path:inset(0 0 0 var(--split,50%))}
+.ba input{position:absolute;inset:auto 18px 18px;width:calc(100% - 36px);accent-color:#a855f7;z-index:3}
+.results{display:grid;gap:14px;margin-top:30px}@media(min-width:700px){.results{grid-template-columns:repeat(3,1fr)}}
+.result{border:1px solid var(--line);border-radius:22px;padding:24px;background:rgba(255,255,255,.03)}.result b{font-family:Archivo;font-size:34px;color:var(--violet)}.result p{color:var(--mut);line-height:1.6;margin-top:8px}
+.wa-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;font-size:27px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.tools{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;display:flex;gap:8px}
+.tools button{border:1px solid var(--line);background:rgba(13,13,34,.85);color:#fff;border-radius:999px;padding:11px 14px;font-weight:800;backdrop-filter:blur(12px)}
+[dir=rtl] body{font-family:system-ui,sans-serif}
 </style>
 </head>
-<body>
+<body><div id="loader"><div class="cubes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="contours" aria-hidden="true">
 <svg viewBox="0 0 800 1200" preserveAspectRatio="none">
 <path d="M-50 180 C180 90,320 300,520 210 S820 120,880 220"/>
@@ -159,7 +183,7 @@ footer{text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-botto
 
 <header><nav id="nav">
 <span class="logo">EA.</span>
-<a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#studio">Studio</a>
+<a href="#about" data-en="About" data-ar="عني">About</a><a href="#skills" data-en="Skills" data-ar="مهاراتي">Skills</a><a href="#work" data-en="Work" data-ar="أعمالي">Work</a><a href="#studio" data-en="Studio" data-ar="الاستوديو">Studio</a>
 </nav></header>
 
 <main>
@@ -170,11 +194,11 @@ footer{text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-botto
 <div class="giant">EHAB</div>
 <div class="giant fill" aria-hidden="true">EHAB</div>
 </div>
-<div class="photo-card"><img src="photo.jpg" alt="Ehab Ashraf"></div>
+<div class="photo-card" id="photoCard"><img src="photo.jpg" alt="Ehab Ashraf"><img class="metal" src="photo.jpg" alt=""></div>
 <h1>Hi, I'm <span>Ehab Ashraf</span></h1>
 <p>I build responsive websites, e-invitations and management systems that look sharp on every phone.</p>
 <div class="cta">
-<a class="btn primary" href="#work">See my work</a>
+<a class="btn primary" href="#work"><span data-en="See my work" data-ar="شوف أعمالي">See my work</span></a>
 <a class="btn" href="https://wa.me/201091505674" target="_blank" rel="noopener">WhatsApp me</a>
 </div>
 <div class="hint">Move your finger — reveal the glow</div>
@@ -243,6 +267,19 @@ footer{text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-botto
 <div class="drag-hint">← Drag →</div>
 </section>
 
+
+<section id="mapsec"><div class="tag">Kafr El Sheikh</div><h2 class="title">WORK <span>MAP</span></h2>
+<div class="map"><svg viewBox="0 0 800 360"><path d="M0 90 C200 40 350 150 800 70"/><path d="M0 210 C250 150 420 280 800 190"/><path d="M120 360 C180 220 300 180 420 0"/><path d="M520 360 C560 230 650 160 760 0"/><path d="M0 320 C300 270 520 340 800 300"/></svg>
+<a class="pin" style="left:32%;top:42%" href="https://doktorna-kfs.vercel.app" target="_blank">📍 Doktorna</a>
+<a class="pin" style="left:62%;top:30%" href="https://sayed-sara-wedding.vercel.app" target="_blank">♥ Invitation</a>
+<a class="pin" style="left:72%;top:68%" href="https://zakat-system-elkomtaweel.vercel.app" target="_blank">✦ Zakat</a>
+<a class="pin" style="left:42%;top:78%" href="https://ehab-services.vercel.app" target="_blank">EA Services</a></div></section>
+<section id="beforeafter"><div class="tag">Before / After</div><h2 class="title">DRAG THE <span>CHANGE</span></h2>
+<div class="ba" id="ba"><div class="side before">PLAIN<br>DESIGN</div><div class="side after">NEON<br>PORTFOLIO ✦</div><input type="range" min="5" max="95" value="50" aria-label="Before after"></div></section>
+<section id="results"><div class="tag">Results</div><h2 class="title">REAL <span>RESULTS</span></h2><div class="results">
+<div class="result"><b>466</b><p>Doctors listed on Doktorna KFS with call and WhatsApp.</p></div>
+<div class="result"><b>827</b><p>Cases managed in the Zakat system with backup.</p></div>
+<div class="result"><b>20+</b><p>Live websites, invitations, profiles and systems.</p></div></div></section>
 <!-- CONTACT -->
 <section class="contact" id="contact">
 <div class="tag" style="justify-content:center">05 · Contact</div>
@@ -260,7 +297,7 @@ footer{text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-botto
 <a href="https://tiktok.com/@e7abashraf" target="_blank" rel="noopener">TikTok</a>
 </div>
 </section>
-</main>
+</main><a class="wa-float" href="https://wa.me/201091505674" target="_blank" aria-label="WhatsApp">✆</a><div class="tools"><button id="langBtn">عربي</button><button id="musicBtn">♪ Music</button></div>
 <footer>Powered by Ehab Ashraf © 2026</footer>
 
 <script>
@@ -308,6 +345,14 @@ addEventListener('pointerup',()=>{down=false;reel.classList.remove('dragging')})
 const links=[...document.querySelectorAll('#nav a')];
 const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
 ['about','skills','work','studio'].forEach(id=>nio.observe(document.getElementById(id)));
+
+setTimeout(()=>document.getElementById('loader').classList.add('done'),1100);
+const pc=document.getElementById('photoCard');
+pc.addEventListener('pointermove',e=>{const r=pc.getBoundingClientRect();pc.style.setProperty('--px',((e.clientX-r.left)/r.width*100)+'%');pc.style.setProperty('--py',((e.clientY-r.top)/r.height*100)+'%');pc.classList.add('touch')});
+pc.addEventListener('pointerleave',()=>pc.classList.remove('touch'));
+const ba=document.getElementById('ba');ba.querySelector('input').addEventListener('input',e=>ba.style.setProperty('--split',e.target.value+'%'));
+let ar=false;document.getElementById('langBtn').onclick=e=>{ar=!ar;document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en);e.target.textContent=ar?'EN':'عربي'};
+let ctx,osc,gain,on=false;document.getElementById('musicBtn').onclick=e=>{if(!ctx){ctx=new (AudioContext||webkitAudioContext)();gain=ctx.createGain();gain.gain.value=.035;gain.connect(ctx.destination);[220,277,330].forEach(f=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=f;o.connect(gain);o.start()})}on=!on;on?ctx.resume():ctx.suspend();e.target.textContent=on?'♪ On':'♪ Music'};
 </script>
 </body>
 </html>
