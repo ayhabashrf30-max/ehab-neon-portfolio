@@ -48,7 +48,7 @@ nav a:active,nav a.on{color:#fff;background:rgba(139,92,246,.28)}
 .giant-wrap{position:relative;width:100%;max-width:980px}
 .giant{font-family:Archivo;font-weight:900;font-size:clamp(96px,29vw,300px);line-height:.86;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:2px rgba(196,181,253,.55);user-select:none;position:relative;z-index:1}
 .giant.fill{position:absolute;inset:0;z-index:2;color:transparent;background:linear-gradient(100deg,#7c3aed,#c084fc 45%,#e879f9);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0;
- -webkit-mask-image:radial-gradient(190px 190px at var(--mx) var(--my),#000 30%,transparent 72%);mask-image:radial-gradient(190px 190px at var(--mx) var(--my),#000 30%,transparent 72%)}
+ -webkit-mask-image:radial-gradient(210px 150px at var(--mx) var(--my),#000 12%,rgba(0,0,0,.55) 46%,transparent 78%),radial-gradient(130px 190px at calc(var(--mx) - 90px) calc(var(--my) + 40px),rgba(0,0,0,.65),transparent 76%),radial-gradient(160px 110px at calc(var(--mx) + 105px) calc(var(--my) - 45px),rgba(0,0,0,.55),transparent 78%);mask-image:radial-gradient(210px 150px at var(--mx) var(--my),#000 12%,rgba(0,0,0,.55) 46%,transparent 78%),radial-gradient(130px 190px at calc(var(--mx) - 90px) calc(var(--my) + 40px),rgba(0,0,0,.65),transparent 76%),radial-gradient(160px 110px at calc(var(--mx) + 105px) calc(var(--my) - 45px),rgba(0,0,0,.55),transparent 78%)}
 .photo-card{position:relative;z-index:3;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;width:min(66vw,300px);margin:-16vw auto 0;border-radius:170px 170px 26px 26px;overflow:hidden;border:1px solid rgba(196,181,253,.5);box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 70px rgba(139,92,246,.45);transform:rotate(-2deg)}
 @media(min-width:700px){.photo-card{margin-top:-120px}}
 .photo-card img{width:100%;aspect-ratio:3/4.1;object-fit:cover;object-position:center 18%}
@@ -112,6 +112,8 @@ h2.title span{color:transparent;-webkit-text-stroke:1.6px var(--violet)}
 .t2{background:linear-gradient(140deg,#2a0a3a,#6d28d9 60%,#e879f9)}
 .t3{background:linear-gradient(140deg,#04231c,#065f46 60%,#d4af37)}
 .t4{background:linear-gradient(140deg,#111827,#312e81 60%,#8b5cf6)}
+.t5{background:linear-gradient(140deg,#052e22,#047857 55%,#d4af37)}
+.t6{background:linear-gradient(140deg,#170b2e,#6d28d9 55%,#0ea5e9)}
 .work .meta{padding:20px 22px 24px}
 .work h3{font-family:Archivo;font-size:22px;font-weight:800}
 .work p{color:var(--mut);font-size:14.5px;line-height:1.6;margin-top:7px}
@@ -153,9 +155,27 @@ footer{text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-botto
 .cubes i{width:26px;height:26px;background:linear-gradient(145deg,#fff,#8b5cf6);animation:cube 1s ease-in-out infinite alternate;box-shadow:8px 8px 0 rgba(139,92,246,.35)}
 .cubes i:nth-child(3n){background:#111827}.cubes i:nth-child(4n){animation-delay:.25s}
 @keyframes cube{to{transform:translateZ(28px) translateY(-16px)}}
-.photo-card .metal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;clip-path:circle(0px at var(--px,50%) var(--py,38%));transition:clip-path .2s ease-out;z-index:1;will-change:clip-path}
-.photo-card.touch .metal{clip-path:circle(var(--r,120px) at var(--px,50%) var(--py,38%))}
-.photo-card .metal-glow{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(circle var(--r,0px) at var(--px,50%) var(--py,38%),transparent 90%,rgba(192,132,252,.55) 96%,rgba(240,220,255,.98) 98.5%,transparent 100%),radial-gradient(circle calc(var(--r,0px)*1.3) at var(--px,50%) var(--py,38%),transparent 72%,rgba(139,92,246,.30) 90%,transparent 100%)}
+.photo-card .metal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .45s ease;z-index:1;will-change:opacity,-webkit-mask-image,mask-image;filter:saturate(1.08) contrast(1.03);
+ -webkit-mask-image:
+ radial-gradient(118px 86px at var(--px,50%) var(--py,38%),rgba(0,0,0,.98) 0%,rgba(0,0,0,.82) 34%,rgba(0,0,0,.34) 62%,transparent 82%),
+ radial-gradient(82px 118px at calc(var(--px,50%) - 54px) calc(var(--py,38%) + 24px),rgba(0,0,0,.78) 0%,rgba(0,0,0,.30) 55%,transparent 80%),
+ radial-gradient(96px 68px at calc(var(--px,50%) + 62px) calc(var(--py,38%) - 30px),rgba(0,0,0,.72) 0%,rgba(0,0,0,.26) 58%,transparent 82%),
+ radial-gradient(64px 92px at calc(var(--px,50%) + 42px) calc(var(--py,38%) + 58px),rgba(0,0,0,.62) 0%,rgba(0,0,0,.22) 58%,transparent 84%),
+ radial-gradient(58px 54px at calc(var(--px,50%) - 78px) calc(var(--py,38%) - 42px),rgba(0,0,0,.55) 0%,transparent 78%),
+ radial-gradient(150px 104px at calc(var(--px,50%) + 8px) calc(var(--py,38%) + 10px),rgba(0,0,0,.42) 0%,rgba(0,0,0,.16) 58%,transparent 86%);
+ mask-image:
+ radial-gradient(118px 86px at var(--px,50%) var(--py,38%),rgba(0,0,0,.98) 0%,rgba(0,0,0,.82) 34%,rgba(0,0,0,.34) 62%,transparent 82%),
+ radial-gradient(82px 118px at calc(var(--px,50%) - 54px) calc(var(--py,38%) + 24px),rgba(0,0,0,.78) 0%,rgba(0,0,0,.30) 55%,transparent 80%),
+ radial-gradient(96px 68px at calc(var(--px,50%) + 62px) calc(var(--py,38%) - 30px),rgba(0,0,0,.72) 0%,rgba(0,0,0,.26) 58%,transparent 82%),
+ radial-gradient(64px 92px at calc(var(--px,50%) + 42px) calc(var(--py,38%) + 58px),rgba(0,0,0,.62) 0%,rgba(0,0,0,.22) 58%,transparent 84%),
+ radial-gradient(58px 54px at calc(var(--px,50%) - 78px) calc(var(--py,38%) - 42px),rgba(0,0,0,.55) 0%,transparent 78%),
+ radial-gradient(150px 104px at calc(var(--px,50%) + 8px) calc(var(--py,38%) + 10px),rgba(0,0,0,.42) 0%,rgba(0,0,0,.16) 58%,transparent 86%)}
+.photo-card.touch .metal{opacity:1}
+.photo-card .metal-glow{position:absolute;inset:-12%;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s ease;filter:blur(18px);mix-blend-mode:screen;background:
+ radial-gradient(128px 88px at var(--px,50%) var(--py,38%),rgba(216,180,254,.30),rgba(139,92,246,.16) 46%,transparent 76%),
+ radial-gradient(86px 126px at calc(var(--px,50%) - 58px) calc(var(--py,38%) + 28px),rgba(168,85,247,.22),transparent 74%),
+ radial-gradient(104px 70px at calc(var(--px,50%) + 66px) calc(var(--py,38%) - 34px),rgba(232,121,249,.18),transparent 76%),
+ radial-gradient(72px 96px at calc(var(--px,50%) + 44px) calc(var(--py,38%) + 62px),rgba(125,211,252,.13),transparent 78%)}
 .photo-card.touch .metal-glow{opacity:1}
 .photo-card img{-webkit-user-drag:none}
 .map{margin-top:30px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#070a1c;position:relative;min-height:360px}
@@ -223,7 +243,7 @@ footer{text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-botto
 <p class="about-text" id="aboutText">I'm a Computer Science student from Kafr El Sheikh, Egypt, building real products people actually use — a medical directory for my city, wedding invitations couples share with pride, and systems that keep important data safe. I care about how it looks on your phone, not just how it codes.</p>
 <div class="stats">
 <div class="stat"><b data-count="20">0</b><span>Live sites</span></div>
-<div class="stat"><b data-count="1300">0</b><span>Directory listings</span></div>
+<div class="stat"><b data-count="5">0</b><span>Selected projects</span></div>
 <div class="stat"><b data-count="100">0</b><span>% Mobile-first</span></div>
 </div>
 </section>
@@ -251,12 +271,15 @@ footer{text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-botto
 <a class="work reveal" href="https://sayed-sara-wedding.vercel.app" target="_blank" rel="noopener">
 <div class="thumb t2"><b>Sayed ♥ Sara</b></div>
 <div class="meta"><h3>Golden Wedding Invitation</h3><p>Ornate Arabic e-invitation with music, a heart-marked calendar and a fullscreen share-ready design.</p><span class="open">Open live site ↗</span></div></a>
-<a class="work reveal" href="https://zakat-system-elkomtaweel.vercel.app" target="_blank" rel="noopener">
-<div class="thumb t3"><b>Zakat<br>System</b></div>
-<div class="meta"><h3>Zakat Management System</h3><p>Case management for a charity committee — hundreds of cases with search, statistics and data backup.</p><span class="open">Open live site ↗</span></div></a>
-<a class="work reveal" href="https://ehab-services.vercel.app" target="_blank" rel="noopener">
-<div class="thumb t4"><b>Ehab<br>Services</b></div>
-<div class="meta"><h3>Services Showcase</h3><p>My services page — e-invitations, management systems, profiles and business sites with WhatsApp ordering.</p><span class="open">Open live site ↗</span></div></a>
+<a class="work reveal" href="https://azkar-moslem.vercel.app" target="_blank" rel="noopener">
+<div class="thumb t5"><b>أذكار<br>Azkar</b></div>
+<div class="meta"><h3>Azkar</h3><p>Daily adhkar web app — morning, evening, sleep and after-prayer remembrances in a calm, easy design.</p><span class="open">Open live site ↗</span></div></a>
+<a class="work reveal" href="https://elgabha-elwatanya-2.vercel.app" target="_blank" rel="noopener">
+<div class="thumb t6"><b>الجبهة<br>الوطنية</b></div>
+<div class="meta"><h3>National Front Party</h3><p>Editorial party website — about, leadership, program, governorate secretariats, news and membership.</p><span class="open">Open live site ↗</span></div></a>
+<a class="work reveal" href="https://zakat-elkomtaweel.vercel.app" target="_blank" rel="noopener">
+<div class="thumb t3"><b>لجنة زكاة<br>الكوم الطويل</b></div>
+<div class="meta"><h3>Zakat El-Komtaweel Committee</h3><p>The committee's public definition site — its work, projects, board and ways to donate and take part.</p><span class="open">Open live site ↗</span></div></a>
 </div>
 </section>
 
@@ -279,13 +302,14 @@ footer{text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-botto
 <div class="map"><svg viewBox="0 0 800 360"><path d="M0 90 C200 40 350 150 800 70"/><path d="M0 210 C250 150 420 280 800 190"/><path d="M120 360 C180 220 300 180 420 0"/><path d="M520 360 C560 230 650 160 760 0"/><path d="M0 320 C300 270 520 340 800 300"/></svg>
 <a class="pin" style="left:32%;top:42%" href="https://doktorna-kfs.vercel.app" target="_blank">📍 Doktorna</a>
 <a class="pin" style="left:62%;top:30%" href="https://sayed-sara-wedding.vercel.app" target="_blank">♥ Invitation</a>
-<a class="pin" style="left:72%;top:68%" href="https://zakat-system-elkomtaweel.vercel.app" target="_blank">✦ Zakat</a>
-<a class="pin" style="left:42%;top:78%" href="https://ehab-services.vercel.app" target="_blank">EA Services</a></div></section>
+<a class="pin" style="left:78%;top:62%" href="https://azkar-moslem.vercel.app" target="_blank">☪ Azkar</a>
+<a class="pin" style="left:48%;top:82%" href="https://elgabha-elwatanya-2.vercel.app" target="_blank">✦ الجبهة الوطنية</a>
+<a class="pin" style="left:20%;top:72%" href="https://zakat-elkomtaweel.vercel.app" target="_blank">✦ لجنة الزكاة</a></div></section>
 <section id="beforeafter"><div class="tag">Before / After</div><h2 class="title">DRAG THE <span>CHANGE</span></h2>
 <div class="ba" id="ba"><div class="side before">PLAIN<br>DESIGN</div><div class="side after">NEON<br>PORTFOLIO ✦</div><input type="range" min="5" max="95" value="50" aria-label="Before after"></div></section>
 <section id="results"><div class="tag">Results</div><h2 class="title">REAL <span>RESULTS</span></h2><div class="results">
-<div class="result"><b>466</b><p>Doctors listed on Doktorna KFS with call and WhatsApp.</p></div>
-<div class="result"><b>827</b><p>Cases managed in the Zakat system with backup.</p></div>
+<div class="result"><b>Live</b><p>Doktorna KFS — a medical directory for Kafr El Sheikh with search, filters and tap-to-call.</p></div>
+<div class="result"><b>Online</b><p>Zakat El-Komtaweel committee site presenting its work, projects and donation channels.</p></div>
 <div class="result"><b>20+</b><p>Live websites, invitations, profiles and systems.</p></div></div></section>
 <!-- CONTACT -->
 <section class="contact" id="contact">
@@ -356,13 +380,13 @@ const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.
 setTimeout(()=>document.getElementById('loader').classList.add('done'),1100);
 const pc=document.getElementById('photoCard'),heroEl=document.getElementById('hero');
 let metalTouched=false,metalTimer;
-function setMetal(x,y){const r=pc.getBoundingClientRect();pc.style.setProperty('--px',Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%');pc.style.setProperty('--py',Math.min(100,Math.max(0,(y-r.top)/r.height*100))+'%');pc.style.setProperty('--r',Math.max(95,r.width*.46)+'px');pc.classList.add('touch');heroEl.classList.add('metal-on')}
+function setMetal(x,y){const r=pc.getBoundingClientRect();pc.style.setProperty('--px',Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%');pc.style.setProperty('--py',Math.min(100,Math.max(0,(y-r.top)/r.height*100))+'%');pc.classList.add('touch');heroEl.classList.add('metal-on')}
 function hideMetal(){pc.classList.remove('touch');heroEl.classList.remove('metal-on')}
 pc.addEventListener('pointerdown',e=>{metalTouched=true;clearTimeout(metalTimer);setMetal(e.clientX,e.clientY)});
 pc.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){metalTouched=true;clearTimeout(metalTimer);setMetal(e.clientX,e.clientY)}});
 pc.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hideMetal()});
 ['pointerup','pointercancel'].forEach(ev=>pc.addEventListener(ev,e=>{if(e.pointerType!=='mouse'){clearTimeout(metalTimer);metalTimer=setTimeout(hideMetal,1100)}}));
-// idle demo: the metallic circle drifts over the face until first hover/touch
+// idle demo: the metallic fog drifts over the face until first hover/touch
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){(function metalDrift(t){if(!metalTouched){const r=pc.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)setMetal(r.left+r.width*(.5+.2*Math.sin(t/1500)),r.top+r.height*(.36+.09*Math.cos(t/1200)));requestAnimationFrame(metalDrift)}})(0)}
 const ba=document.getElementById('ba');ba.querySelector('input').addEventListener('input',e=>ba.style.setProperty('--split',e.target.value+'%'));
 let ar=false;document.getElementById('langBtn').onclick=e=>{ar=!ar;document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=ar?el.dataset.ar:el.dataset.en);e.target.textContent=ar?'EN':'عربي'};
